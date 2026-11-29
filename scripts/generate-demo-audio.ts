@@ -2,7 +2,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { demoTracks, makeDemoWav } from './demo-audio.ts';
 
 /**
- * 重新生成自制示例音频。只覆盖两个固定示例文件，不读取或修改正式歌单。
+ * 重新生成自制示例音频。只覆盖两个固定示例文件，其他已添加的音频保持原样。
  * @returns 所有示例文件写入完成后结束
  */
 async function generateDemoAudio(): Promise<void> {

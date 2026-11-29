@@ -1,18 +1,16 @@
 import { adjacentTrack, formatTime } from './music-format';
 
-/** 曲目元数据从页面按钮读取，与静态清单共用同一套数据。 */
+/** 从页面按钮读取的曲目信息，歌名和地址来自同一个音频文件。 */
 interface Track {
   button: HTMLButtonElement;
   source: string;
   title: string;
-  artist: string;
 }
 
 /** 播放器上会随媒体状态更新的控制和提示。 */
 interface Controls {
   audio: HTMLAudioElement;
   title: HTMLElement;
-  artist: HTMLElement;
   status: HTMLElement;
   toggle: HTMLButtonElement;
   previous: HTMLButtonElement | null;
@@ -31,14 +29,13 @@ export function mountMusicPlayer(root: HTMLElement): void {
     button,
     source: button.dataset.source ?? '',
     title: button.dataset.title ?? '',
-    artist: button.dataset.artist ?? '',
   }));
   if (!playerControls || !tracks.length) return;
 
   const controls = playerControls;
   let index = -1;
   let request = 0;
-  const { audio, title, artist, status, toggle, previous, next } = controls;
+  const { audio, title, status, toggle, previous, next } = controls;
 
   /**
    * 选择曲目并发出播放请求；首次进入不调用。
@@ -53,7 +50,6 @@ export function mountMusicPlayer(root: HTMLElement): void {
     audio.pause();
     index = target;
     title.textContent = track.title;
-    artist.textContent = track.artist;
     toggle.disabled = false;
     if (previous) previous.disabled = false;
     if (next) next.disabled = false;
@@ -144,14 +140,13 @@ function wireMediaStatus(controls: Controls, canSwitch: boolean): void {
 function getControls(root: HTMLElement): Controls | null {
   const audio = root.querySelector<HTMLAudioElement>('audio');
   const title = root.querySelector<HTMLElement>('[data-now-title]');
-  const artist = root.querySelector<HTMLElement>('[data-now-artist]');
   const status = root.querySelector<HTMLElement>('[data-status]');
   const toggle = root.querySelector<HTMLButtonElement>('[data-toggle]');
   const progress = root.querySelector<HTMLInputElement>('[data-progress]');
   const time = root.querySelector<HTMLElement>('[data-time]');
-  if (!audio || !title || !artist || !status || !toggle || !progress || !time) return null;
+  if (!audio || !title || !status || !toggle || !progress || !time) return null;
   return {
-    audio, title, artist, status, toggle, progress, time,
+    audio, title, status, toggle, progress, time,
     previous: root.querySelector<HTMLButtonElement>('[data-previous]'),
     next: root.querySelector<HTMLButtonElement>('[data-next]'),
   };

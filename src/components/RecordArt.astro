@@ -13,11 +13,11 @@ const grooves = [37, 42, 48, 54, 60, 66, 72, 78, 84, 90, 96, 102, 108, 114, 120]
       <stop stop-color="#1b2b29" /><stop offset=".48" stop-color="#30443e" /><stop offset=".62" stop-color="#172421" /><stop offset="1" stop-color="#344940" />
     </linearGradient>
   </defs>
-  <circle cx="252" cy="177" r="155" fill="none" stroke="#cad3c7" />
-  <circle cx="252" cy="177" r="174" fill="none" stroke="#dfe2d8" stroke-dasharray="3 8" />
-  <path d="M68 297h38m-19-19v38m321-240h22m-11-11v22" stroke="#9aa99f" fill="none" />
+  <circle cx="252" cy="177" r="155" fill="none" stroke="var(--record-orbit, #cad3c7)" />
+  <circle cx="252" cy="177" r="174" fill="none" stroke="var(--record-orbit-faint, #dfe2d8)" stroke-dasharray="3 8" />
+  <path d="M68 297h38m-19-19v38m321-240h22m-11-11v22" stroke="var(--record-marks, #9aa99f)" fill="none" />
   <g transform="rotate(-12 230 190)">
-    <circle cx="316" cy="185" r="129" fill="url(#vinyl)" stroke="#182824" stroke-width="2" />
+    <circle cx="316" cy="185" r="129" fill="url(#vinyl)" stroke="var(--record-edge, #182824)" stroke-width="2" />
     {grooves.map((radius) => <circle cx="316" cy="185" r={radius} fill="none" stroke="#879990" opacity=".3" />)}
     <circle cx="316" cy="185" r="33" fill="#dbab65" />
     <circle cx="316" cy="185" r="4" fill="#233930" />
@@ -35,4 +35,11 @@ const grooves = [37, 42, 48, 54, 60, 66, 72, 78, 84, 90, 96, 102, 108, 114, 120]
 
 <style>
   svg { display: block; width: 100%; height: auto; overflow: visible; }
+  /* 夜间柔化画框线条，并让唱片轮廓与深色页面保持区分。 */
+  :global(:root[data-theme='dark']) svg {
+    --record-orbit: #496c5c;
+    --record-orbit-faint: #33564c;
+    --record-marks: #628477;
+    --record-edge: #557569;
+  }
 </style>

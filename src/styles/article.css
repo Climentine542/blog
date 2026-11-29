@@ -14,5 +14,5 @@
 .prose img { height: auto; border-radius: .35rem; }
 /* 长代码在代码块内横向滚动，不撑开移动端页面。 */
 .prose pre { overflow-x: auto; padding: 1rem; border-radius: .5rem; font-size: .9rem; }
-.prose :not(pre) > code { padding: .15em .35em; background: #e5e9df; border-radius: .25rem; }
+.prose :not(pre) > code { padding: .15em .35em; background: var(--code-surface); border-radius: .25rem; }
 .prose blockquote { margin-inline: 0; border-inline-start: .2rem solid var(--line); padding-inline-start: 1rem; color: var(--muted); }
