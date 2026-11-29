@@ -40,13 +40,11 @@ draft: false
 
 ## 增加一首歌
 
-把有权使用的音频放在 `public/media/music/`，然后在 `src/data/music.json` 数组里添加一项，展示顺序以此数组为准：
+把有权使用的 MP3 放进 `public/media/music/`，例如 `晴天.mp3`。音乐页会显示「晴天」，按文件名排列；改歌名就重命名文件。文件名可以用中文和空格，建议避开 `#`，以免开发服务器找不到音频。开发预览刷新即可看到变化，线上需要重新构建发布。
 
-```json
-{ "title": "歌名", "artist": "歌手或来源", "src": "/media/music/my-song.mp3", "cover": "/media/music/my-cover.webp" }
-```
+有封面时，在同一目录放一张主文件名完全相同的图片，例如 `晴天.webp`。支持 WebP、JPG、JPEG 和 PNG，同名图片有多张时依此顺序选用；没有同名图片时显示默认唱片。
 
-`cover` 可以不填。也可使用有公开播放授权、能直接访问的音频 URL；音乐网页的页面地址不能作为音频地址。当前两段自制短旋律只供功能测试，不是正式收藏；删除歌单里的两项即可移除展示。两份静态 WAV 已在 `public/media/music/`，日常开发不需要重新生成；`npm run demo:audio` 仅用于重做这两份示例文件。空歌单使用 `[]`。
+目录中原有的 `window-light.wav` 和 `evening-breeze.wav` 是自制测试音频，也会显示。需要隐藏时可将对应文件移出目录；`npm run demo:audio` 用于重新生成这两段示例。移走全部音频后，页面显示空歌单。
 
 ## 修改游戏海报
 

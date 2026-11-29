@@ -1,11 +1,14 @@
 ---
+import { base, publicDir } from 'astro:config/server';
 import MusicPlayer from '../components/MusicPlayer.astro';
 import PageIntro from '../components/PageIntro.astro';
-import tracks from '../data/music.json';
 import { sectionDescriptions } from '../data/section-descriptions';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { loadMusicTracks } from '../lib/music-library';
 
 const description = sectionDescriptions.music;
+// 在页面渲染时读取目录，开发预览刷新即可看到增删，正式站则在构建时生成列表。
+const tracks = await loadMusicTracks(publicDir, base);
 ---
 
 <BaseLayout title="音乐" {description} section="music">

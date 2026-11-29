@@ -1,5 +1,7 @@
 ---
 import SiteHeader, { type Section } from '../components/SiteHeader.astro';
+import ThemeSwitcher from '../components/ThemeSwitcher.astro';
+import { defaultTheme, themeColors, themeStorageKey } from '../lib/theme';
 import '../styles/global.css';
 
 /** 全站文档外壳所需的标题、页面简介和当前栏目。 */
@@ -16,12 +18,24 @@ const usesInitialShell = ['/learning/', '/music/', '/games/'].includes(Astro.url
 ---
 
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme={defaultTheme}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#f6f5ed" />
+    <meta name="theme-color" content={themeColors[defaultTheme]} />
+    <script is:inline define:vars={{ themeColors, themeStorageKey }}>
+      // 在首屏绘制前恢复手动选择，避免刷新或跨页时闪过默认主题。
+      try {
+        const savedTheme = localStorage.getItem(themeStorageKey);
+        if (savedTheme === 'light' || savedTheme === 'dark') {
+          document.documentElement.dataset.theme = savedTheme;
+          document.querySelector('meta[name="theme-color"]')?.setAttribute('content', themeColors[savedTheme]);
+        }
+      } catch {
+        // 浏览器禁止访问存储时，保留 HTML 已声明的默认深色主题。
+      }
+    </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{section === 'home' ? title : `${title} · 缇久年昔`}</title>
   </head>
@@ -32,6 +46,7 @@ const usesInitialShell = ['/learning/', '/music/', '/games/'].includes(Astro.url
       <strong>缇久年昔</strong>
       <span>学习、音乐和游戏的私人手记。</span>
     </footer>
+    <ThemeSwitcher />
   </body>
 </html>
 
@@ -41,4 +56,8 @@ const usesInitialShell = ['/learning/', '/music/', '/games/'].includes(Astro.url
   main:focus { outline: none; }
   .footer { display: flex; flex-wrap: wrap; align-items: baseline; gap: .45rem 1rem; border-top: 1px solid var(--line); padding-block: 1.65rem 2rem; color: var(--muted); font-size: .875rem; }
   .footer strong { color: var(--ink); }
+  /* 窄屏滚到底时，让固定的切换按钮避开页脚文字。 */
+  @media (max-width: 56rem) {
+    body:has(:global([data-theme-switcher]:not([hidden]))) .footer { padding-block-end: calc(4.8rem + env(safe-area-inset-bottom, 0px)); }
+  }
 </style>

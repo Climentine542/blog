@@ -6,7 +6,14 @@
   --muted: #515f56;
   --accent: #31564a;
   --line: #cbd0c5;
-  --white: #fcfbf5;
+  --surface: #fcfbf5;
+  --on-accent: #fcfbf5;
+  --hover-surface: #e5eae1;
+  --player-surface: #e8eee5;
+  --record-placeholder: #dfe7db;
+  --cover-placeholder: #e1e8dc;
+  --control-line: #8fa196;
+  --code-surface: #e5e9df;
   --serif: "Noto Serif SC", "Songti SC", "SimSun", serif;
   --sans: system-ui, "Microsoft YaHei", "PingFang SC", sans-serif;
   --mono: "Cascadia Mono", Consolas, monospace;
@@ -14,6 +21,27 @@
   background: var(--paper);
   color: var(--ink);
   line-height: 1.65;
+}
+
+/* 深色主题沿用纸面层次：松针绿作底，浅青绿强调可操作元素，正文与分隔线各有独立对比度。 */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --paper: #112723;
+  --ink: #e6efe8;
+  --muted: #a8bdb3;
+  --accent: #91cdb6;
+  --line: #36544b;
+  --surface: #1a342e;
+  --on-accent: #112723;
+  --hover-surface: #25443a;
+  --player-surface: #18342e;
+  --record-placeholder: #2b4b40;
+  --cover-placeholder: #213d35;
+  --control-line: #668b7d;
+  --code-surface: #234239;
+  background-image: radial-gradient(ellipse at 64% 0%, rgb(109 165 149 / 16%), transparent 66%);
+  background-size: 100% min(64rem, 100%);
+  background-repeat: no-repeat;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
